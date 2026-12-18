@@ -1,0 +1,107 @@
+/* Inject Tailwind CSS utility, component, and base reset layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme 1: Carbon Emerald (Default — DevSecOps / Static Analysis Signature) */
+:root,
+[data-theme="emerald"] {
+  --bg-app: #090c0b;                          /* Main application canvas background */
+  --bg-surface: #101513;                      /* Card, header, and panel background */
+  --bg-elevated: #161d1a;                     /* Elevated toolbar, tab bar, and hover surface */
+  --bg-code: #070a09;                         /* High-contrast code & diff viewer background */
+  --border: #212c27;                          /* Hairline divider border */
+  --border-strong: #2f3f38;                   /* Emphasized border for active panels/inputs */
+  --text-primary: #f2f6f4;                    /* Primary readable text */
+  --text-secondary: #9aa8a1;                  /* Secondary descriptions & labels */
+  --text-muted: #687770;                      /* Muted metadata, captions & line numbers */
+  --btn-primary-bg: #10b981;                  /* Primary CTA button fill */
+  --btn-primary-text: #04130d;                /* Primary CTA button label color */
+  --btn-primary-hover: #34d399;               /* Primary CTA hover fill */
+  --accent: #10b981;                          /* Brand accent color */
+  --accent-soft: rgba(16, 185, 129, 0.12);    /* Subtle tinted badge/pill fill */
+  --accent-border: rgba(16, 185, 129, 0.35);  /* Subtle tinted border */
+  --grid-line: rgba(16, 185, 129, 0.04);      /* Architectural background grid line */
+  color-scheme: dark;                         /* Native browser dark scrollbars & inputs */
+}
+
+/* Theme 2: Swiss Ivory (Clean Technical Spec Light) */
+[data-theme="ivory"] {
+  --bg-app: #f4f5f2;                          /* Warm daylight canvas */
+  --bg-surface: #ffffff;                      /* Pure white panel surface */
+  --bg-elevated: #eceee9;                     /* Subtle elevated toolbar surface */
+  --bg-code: #f8f9f7;                         /* Light code block surface */
+  --border: #dcdfd8;                          /* Crisp light hairline border */
+  --border-strong: #c5cac0;                   /* Emphasized light border */
+  --text-primary: #111613;                    /* High-contrast ink text */
+  --text-secondary: #4a554f;                  /* Secondary slate-green text */
+  --text-muted: #6b7770;                      /* Muted labels */
+  --btn-primary-bg: #059669;                  /* Forest emerald primary button */
+  --btn-primary-text: #ffffff;                /* White text on primary button */
+  --btn-primary-hover: #047857;               /* Darker hover emerald */
+  --accent: #059669;                          /* Light-mode brand accent */
+  --accent-soft: rgba(5, 150, 105, 0.09);     /* Light-mode soft tint */
+  --accent-border: rgba(5, 150, 105, 0.3);    /* Light-mode accent border */
+  --grid-line: rgba(5, 150, 105, 0.045);     /* Subtle daylight grid */
+  color-scheme: light;                        /* Native browser light controls */
+}
+
+/* Theme 3: Compiler Copper (Warm Hardware / Systems Lab) */
+[data-theme="copper"] {
+  --bg-app: #0d0a09;                          /* Warm matte obsidian canvas */
+  --bg-surface: #15110f;                      /* Warm charcoal panel surface */
+  --bg-elevated: #1e1815;                     /* Elevated toolbar surface */
+  --bg-code: #0a0807;                         /* Deep code editor surface */
+  --border: #2e241f;                          /* Warm bronze-tinted hairline */
+  --border-strong: #44352d;                   /* Emphasized warm border */
+  --text-primary: #f7f3ef;                    /* Warm ivory text */
+  --text-secondary: #b0a299;                  /* Muted warm gray text */
+  --text-muted: #7d6f67;                      /* Subtle metadata text */
+  --btn-primary-bg: #ea580c;                  /* Signal copper primary button */
+  --btn-primary-text: #fffaf5;                /* Light text on copper button */
+  --btn-primary-hover: #f97316;               /* Brighter hover copper */
+  --accent: #f97316;                          /* Copper accent */
+  --accent-soft: rgba(234, 88, 12, 0.14);     /* Soft copper badge fill */
+  --accent-border: rgba(249, 115, 22, 0.38);  /* Copper badge border */
+  --grid-line: rgba(234, 88, 12, 0.04);       /* Subtle copper grid */
+  color-scheme: dark;
+}
+
+/* Apply global theme colors, UI font stack, and crisp font smoothing */
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Force JetBrains Mono across code snippets, diffs, and the full-file editor */
+code,
+pre,
+textarea.font-mono,
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Subtle 36px engineering grid backdrop used on the console intro screen */
+.bg-editorial-grid {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Theme-aware thin scrollbars for WebKit browsers */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

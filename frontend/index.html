@@ -1,0 +1,27 @@
+<!-- HTML5 document declaration -->
+<!doctype html>
+<!-- Root HTML element defaulting to the Carbon Emerald theme -->
+<html lang="en" data-theme="emerald">
+  <head>
+    <!-- Ensure UTF-8 character encoding for code snippets & symbols -->
+    <meta charset="UTF-8" />
+    <!-- Responsive viewport scaling for desktop and mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Browser tab title -->
+    <title>CodeAudit AI — Static AST Auditor &amp; Code Rectification Workbench</title>
+    <!-- Preconnect to Google Fonts CDN for faster font loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Load Inter UI font and JetBrains Mono coding font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Mount point where React renders App.tsx -->
+    <div id="root"></div>
+    <!-- Vite ESM module entrypoint -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
